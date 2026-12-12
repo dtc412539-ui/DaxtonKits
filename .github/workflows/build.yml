@@ -26,7 +26,8 @@ jobs:
             echo "Bukkit/Paper API classes must not be bundled in the plugin JAR"
             exit 1
           fi
-          javap -classpath "$JAR" -c org.daxton.kits.DaxtonKits > target/bytecode.txt
+          DEPENDENCIES="$(find "$HOME/.m2/repository" -name '*.jar' -printf '%p:')"
+          javap -classpath "$JAR:$DEPENDENCIES" -c org.daxton.kits.DaxtonKits > target/bytecode.txt
           grep -q 'invokeinterface.*ConfigurationSection' target/bytecode.txt || {
             cat target/bytecode.txt
             echo "Expected ConfigurationSection interface dispatch"
