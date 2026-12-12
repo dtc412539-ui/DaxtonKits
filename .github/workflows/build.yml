@@ -17,11 +17,6 @@ jobs:
           cache: maven
       - name: Build against Paper 1.21.11
         run: mvn --batch-mode --no-transfer-progress clean package
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DaxtonKits-1.0.1-debug
-          path: target/DaxtonKits-1.0.1.jar
-          if-no-files-found: error
       - name: Verify the plugin JAR
         shell: bash
         run: |
@@ -33,9 +28,13 @@ jobs:
             exit 1
           fi
           unzip -p "$JAR" plugin.yml > target/plugin.yml
-          cat target/plugin.yml
           grep -Fq "version: 1.0.1" target/plugin.yml || {
             cat target/plugin.yml
             echo "Plugin descriptor must have version 1.0.1"
             exit 1
           }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DaxtonKits-1.0.1
+          path: target/DaxtonKits-1.0.1.jar
+          if-no-files-found: error
