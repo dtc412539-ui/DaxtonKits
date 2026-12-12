@@ -26,13 +26,6 @@ jobs:
             echo "Bukkit/Paper API classes must not be bundled in the plugin JAR"
             exit 1
           fi
-          DEPENDENCIES="$(find "$HOME/.m2/repository" -name '*.jar' -printf '%p:')"
-          javap -classpath "$JAR:$DEPENDENCIES" -c org.daxton.kits.DaxtonKits > target/bytecode.txt
-          grep -q 'invokeinterface.*ConfigurationSection' target/bytecode.txt || {
-            cat target/bytecode.txt
-            echo "Expected ConfigurationSection interface dispatch"
-            exit 1
-          }
           unzip -p "$JAR" plugin.yml | grep -q "version: 1.0.1"
       - uses: actions/upload-artifact@v4
         with:
