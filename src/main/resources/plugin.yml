@@ -1,0 +1,15 @@
+name: DaxtonKits
+version: 1.0.1
+main: org.daxton.kits.DaxtonKits
+api-version: '1.21.11'
+commands:
+  kit:
+    description: Create, configure, and claim kits.
+    usage: /kit <create|delete|price|cooldown|claim>
+  kits:
+    description: Open the kits menu.
+    usage: /kits
+permissions:
+  daxtonkits.admin:
+    description: Allows kit administration and bypasses kit cooldowns.
+    default: op
